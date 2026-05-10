@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generator All QR</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      margin-top: 60px;
+    }
+
+    input {
+      padding: 12px;
+      width: 260px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #333;
+      cursor: pointer;
+      margin: 5px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #f1f1f1;
+    }
+
+    #qrcode {
+      margin-top: 25px;
+      background: white;
+      display: inline-block;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Generator All QR</h2>
+
+  <input type="text" id="text" placeholder="Enter text or URL">
+  <br><br>
+
+  <button onclick="generateQR()">Generate QR</button>
+  <button onclick="downloadQR()">Download QR</button>
+
+  <div id="qrcode"></div>
+
+  <script>
+    function generateQR() {
+      var text = document.getElementById("text").value;
+
+      if (text === "") {
+        alert("Please enter text or URL");
+        return;
+      }
+
+      document.getElementById("qrcode").innerHTML = "";
+
+      new QRCode(document.getElementById("qrcode"), {
+        text: text,
+        width: 200,
+        height: 200
+      });
+    }
+
+    function downloadQR() {
+      var img = document.querySelector("#qrcode img");
+      if (!img) {
+        alert("Pehle QR generate karo!");
+        return;
+      }
+
+      var link = document.createElement("a");
+      link.href = img.src;
+      link.download = "Generator-All-QR.png";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
